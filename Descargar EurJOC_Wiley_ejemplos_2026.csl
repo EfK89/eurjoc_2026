@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>European Journal of Organic Chemistry - Wiley examples (custom 2026)</title>
+    <title-short>EurJOC Wiley examples</title-short>
+    <id>http://www.zotero.org/styles/eurjoc-wiley-examples-custom-2026</id>
+    <link href="http://www.zotero.org/styles/eurjoc-wiley-examples-custom-2026" rel="self"/>
+    <category citation-format="numeric"/>
+    <category field="chemistry"/>
+    <summary>Unpublished custom style based on user-provided Wiley examples, including journal articles, books, chapters, preprints, patents, datasets and theses. Special cases may need manual corrections.</summary>
+    <updated>2026-12-21T00:00:00+00:00</updated>
+  </info>
+  <macro name="authors">
+    <names variable="author" delimiter=", ">
+      <name form="long" initialize-with=". " delimiter=", " name-as-sort-order="" et-al-min="11" et-al-use-first="10"/>
+    </names>
+  </macro>
+  <macro name="editors">
+    <names variable="editor" delimiter=", ">
+      <name form="long" initialize-with=". " delimiter=", " name-as-sort-order=""/>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="year-paren"><group prefix="(" suffix=")"><text macro="year"/></group></macro>
+  <macro name="year-plain"><text macro="year"/></macro>
+  <macro name="article-title"><text variable="title" prefix="&#8220;" suffix="&#8221;"/></macro>
+  <macro name="doi"><text variable="DOI" prefix="DOI: "/></macro>
+  <macro name="pages-book">
+    <choose>
+      <if variable="page">
+        <choose>
+          <if is-numeric="page" match="all">
+            <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+          </if>
+          <else><text variable="page" prefix="pp. "/></else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="journal">
+    <choose>
+      <if variable="status">
+        <group delimiter=", ">
+          <text macro="authors"/>
+          <text variable="container-title"/>
+          <text variable="status"/>
+          <text macro="doi"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter=", ">
+          <text macro="authors"/>
+          <group delimiter=" ">
+            <text macro="article-title"/>
+            <text variable="container-title"/>
+            <text variable="volume"/>
+          </group>
+          <text macro="year-paren"/>
+        </group>
+        <choose>
+          <if variable="page"><text variable="page" prefix=": "/></if>
+          <else-if variable="number"><text variable="number" prefix=": "/></else-if>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+  <macro name="book">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <text variable="title" font-style="italic"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <text macro="year-paren"/>
+      <text macro="pages-book"/>
+    </group>
+  </macro>
+  <macro name="chapter">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <group prefix="in ">
+        <text variable="container-title" font-style="italic"/>
+      </group>
+      <group delimiter=" "><text value="Vol."/><text variable="volume"/></group>
+      <group prefix="(Eds.: " suffix=")"><text macro="editors"/></group>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <text macro="year-paren"/>
+      <text macro="pages-book"/>
+    </group>
+  </macro>
+  <macro name="preprint">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <group delimiter=" ">
+        <choose>
+          <if variable="archive"><text variable="archive"/></if>
+          <else-if variable="container-title"><text variable="container-title"/></else-if>
+          <else><text variable="genre"/></else>
+        </choose>
+        <text value="preprint"/>
+      </group>
+      <text macro="year-paren"/>
+      <text macro="doi"/>
+    </group>
+  </macro>
+  <macro name="dataset">
+    <group delimiter=", ">
+      <text value="[dataset]"/>
+      <text macro="authors"/>
+      <text macro="year-paren"/>
+      <text variable="title"/>
+      <choose><if variable="archive"><text variable="archive"/></if><else><text variable="publisher"/></else></choose>
+      <text variable="version" prefix="Version "/>
+      <text macro="doi"/>
+    </group>
+  </macro>
+  <macro name="patent">
+    <group delimiter=", ">
+      <group delimiter=" ">
+        <text macro="authors"/>
+        <text variable="publisher" prefix="(" suffix=")"/>
+      </group>
+      <text variable="number"/>
+      <text macro="year-paren"/>
+    </group>
+  </macro>
+  <macro name="thesis">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <choose><if variable="genre"><text variable="genre"/></if><else><text value="PhD thesis"/></else></choose>
+      <text variable="publisher"/>
+      <group delimiter=" "><text variable="publisher-place" prefix="(" suffix=")"/><text macro="year-plain"/></group>
+    </group>
+  </macro>
+  <macro name="webpage">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <text macro="article-title"/>
+      <text variable="URL" prefix="can be found under "/>
+      <text macro="year-plain"/>
+      <group prefix="(accessed: " suffix=")"><date variable="accessed" form="numeric"/></group>
+    </group>
+  </macro>
+  <macro name="software">
+    <group delimiter=", ">
+      <text macro="authors"/>
+      <text variable="title"/>
+      <text variable="genre"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <text macro="year-plain"/>
+    </group>
+  </macro>
+  <macro name="entry">
+    <choose>
+      <if type="chapter paper-conference" match="any"><text macro="chapter"/></if>
+      <else-if type="book"><text macro="book"/></else-if>
+      <else-if type="dataset"><text macro="dataset"/></else-if>
+      <else-if type="patent"><text macro="patent"/></else-if>
+      <else-if type="thesis"><text macro="thesis"/></else-if>
+      <else-if type="webpage post post-weblog" match="any"><text macro="webpage"/></else-if>
+      <else-if type="software"><text macro="software"/></else-if>
+      <else-if type="manuscript"><text macro="preprint"/></else-if>
+      <else><text macro="journal"/></else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number" delimiter=", ">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]"><text variable="citation-number"/></layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="0">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <text macro="entry"/>
+    </layout>
+  </bibliography>
+</style>
